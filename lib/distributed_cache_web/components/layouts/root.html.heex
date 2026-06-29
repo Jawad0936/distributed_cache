@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" class="[scrollbar-gutter:stable]">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="csrf-token" content={get_csrf_token()} />
+    <title>Distributed Cache</title>
+    <style>
+      /* Minimal reset + dark theme — no build step required */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        background: #0f1117;
+        color: #e2e8f0;
+        min-height: 100vh;
+      }
+
+      nav {
+        background: #1a1d27;
+        border-bottom: 1px solid #2d3148;
+        padding: 0.75rem 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      nav .brand {
+        font-size: 1rem;
+        font-weight: 700;
+        color: #818cf8;
+        letter-spacing: 0.02em;
+      }
+
+      nav a {
+        color: #94a3b8;
+        text-decoration: none;
+        font-size: 0.875rem;
+        transition: color 0.15s;
+      }
+
+      nav a:hover { color: #e2e8f0; }
+
+      main { padding: 1.5rem; max-width: 1400px; margin: 0 auto; }
+
+      /* Flash messages */
+      .flash-info    { background: #1e3a5f; border: 1px solid #3b82f6; color: #93c5fd; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+      .flash-error   { background: #3b1f1f; border: 1px solid #ef4444; color: #fca5a5; padding: 0.75rem 1rem; border-radius: 6px; margin-bottom: 1rem; }
+    </style>
+    <script src="https://cdn.jsdelivr.net/npm/phoenix@1.7.0/priv/static/phoenix.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/phoenix_live_view@0.20.0/priv/static/phoenix_live_view.min.js"></script>
+    <script>
+      const {Socket} = window.Phoenix;
+      const {LiveSocket} = window.LiveView;
+      const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content");
+      const liveSocket = new LiveSocket("/live", Socket, {params: {_csrf_token: csrfToken}});
+      liveSocket.connect();
+      window.liveSocket = liveSocket;
+    </script>
+  </head>
+  <body>
+    <nav>
+      <span class="brand">⚡ DistributedCache</span>
+      <a href="/">Dashboard</a>
+      <a href="/explorer">Key Explorer</a>
+    </nav>
+    <%= @inner_content %>
+  </body>
+</html>

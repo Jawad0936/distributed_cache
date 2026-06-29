@@ -1,0 +1,9 @@
+<main>
+  <%= if flash = Phoenix.Flash.get(@flash, :info) do %>
+    <div class="flash-info"><%= flash %></div>
+  <% end %>
+  <%= if flash = Phoenix.Flash.get(@flash, :error) do %>
+    <div class="flash-error"><%= flash %></div>
+  <% end %>
+  <%= @inner_content %>
+</main>
