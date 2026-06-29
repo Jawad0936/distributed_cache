@@ -37,12 +37,12 @@ defmodule DistributedCache.Cache.Manager do
   @doc "Read from ETS directly — no GenServer round-trip."
   def get(key) do
     case Store.get(key) do
-      {:ok, value} = hit ->
-        :telemetry.execute([:cache, :get], %{result: :hit}, %{key: key})
+      {:ok, _value} = hit ->
+        :telemetry.execute([:cache, :get], %{result: :hit}, %{})
         hit
 
       :miss = miss ->
-        :telemetry.execute([:cache, :get], %{result: :miss}, %{key: key})
+        :telemetry.execute([:cache, :get], %{result: :miss}, %{})
         miss
     end
   end

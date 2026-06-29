@@ -100,11 +100,11 @@ defmodule DistributedCache.Cache.Metrics do
     )
   end
 
-  def handle_event([:cache, :get], _measurements, %{result: :hit}, _config) do
+  def handle_event([:cache, :get], %{result: :hit}, _meta, _config) do
     increment(:hits)
   end
 
-  def handle_event([:cache, :get], _measurements, %{result: :miss}, _config) do
+  def handle_event([:cache, :get], %{result: :miss}, _meta, _config) do
     increment(:misses)
   end
 
