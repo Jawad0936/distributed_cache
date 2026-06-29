@@ -5,25 +5,42 @@ defmodule DistributedCache.MixProject do
     [
       app: :distributed_cache,
       version: "0.1.0",
-      elixir: "~> 1.20",
+      elixir: "~> 1.15",
+      elixirc_paths: elixirc_paths(Mix.env()),
       start_permanent: Mix.env() == :prod,
       deps: deps()
     ]
   end
 
-  # Run "mix help compile.app" to learn about applications.
   def application do
     [
-      extra_applications: [:logger],
-      mod: {DistributedCache.Application, []}
+      mod: {DistributedCache.Application, []},
+      extra_applications: [:logger, :runtime_tools]
     ]
   end
 
-  # Run "mix help deps" to learn about dependencies.
+  defp elixirc_paths(:test), do: ["lib", "test/support"]
+  defp elixirc_paths(_), do: ["lib"]
+
   defp deps do
     [
-      # {:dep_from_hexpm, "~> 0.3.0"},
-      # {:dep_from_git, git: "https://github.com/elixir-lang/my_dep.git", tag: "0.1.0"}
+      # Distributed process registry + supervisor
+      {:horde, "~> 0.9"},
+      # Automatic BEAM node discovery
+      {:libcluster, "~> 3.3"},
+      # Phoenix + LiveView
+      {:phoenix, "~> 1.7"},
+      {:phoenix_live_view, "~> 1.0"},
+      {:phoenix_html, "~> 4.0"},
+      {:phoenix_live_reload, "~> 1.2", only: :dev},
+      # Telemetry
+      {:telemetry_metrics, "~> 1.0"},
+      {:telemetry_poller, "~> 1.0"},
+      # JSON
+      {:jason, "~> 1.4"},
+      # HTTP server
+      {:plug_cowboy, "~> 2.5"},
+      {:bandit, "~> 1.0"}
     ]
   end
 end
